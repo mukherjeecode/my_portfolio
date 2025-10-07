@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somnath Mukherjee - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-200px) translateX(-50px); }
+            75% { transform: translateY(-100px) translateX(100px); }
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideDown 1s;
+        }
+        
+        .hero-content .greeting {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 400;
+            opacity: 0.9;
+            animation: slideDown 1.2s;
+        }
+        
+        .hero-content .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: slideDown 1.3s;
+        }
+        
+        .hero-content p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: slideDown 1.4s;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1.6s;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: #fff;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .card h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .card p {
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .skill-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.3));
+            border-radius: 2px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .date {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .org {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .project-link {
+            display: inline-block;
+            background: #fff;
+            color: #667eea;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .project-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+        
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: rgba(102, 126, 234, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                transition: left 0.3s;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero-content .greeting {
+                font-size: 1.3em;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="particles"></div>
+    
+    <nav>
+        <div class="container">
+            <a class="logo" data-page="home">SM</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul id="navMenu">
+                <li><a class="nav-link active" data-page="home">Home</a></li>
+                <li><a class="nav-link" data-page="about">About</a></li>
+                <li><a class="nav-link" data-page="skills">Skills</a></li>
+                <li><a class="nav-link" data-page="experience">Experience</a></li>
+                <li><a class="nav-link" data-page="projects">Projects</a></li>
+                <li><a class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <div id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="greeting">Hi, I'm</div>
+                    <h1>Somnath Mukherjee</h1>
+                    <div class="subtitle">Data Analyst & ML Enthusiast</div>
+                    <p>I'm Somnath Mukherjee, a final-year engineering student with a passion for data analytics and machine learning. I love diving into datasets to uncover meaningful insights and building predictive models that solve real problems. My journey in data science revolves around exploring patterns through statistics, creating intelligent ML models, and presenting findings in ways that drive smart decisions. Whether it's cleaning messy data, running exploratory analysis, or training deep learning models, I'm always excited to turn raw information into actionable knowledge.</p>
+                    <div class="cta-buttons">
+                        <a class="btn btn-primary" data-page="projects">View Projects</a>
+                        <a class="btn btn-secondary" data-page="contact">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="about" class="page">
+            <div class="container">
+                <div class="card">
+                    <h3>About Me</h3>
+                    <p>I'm a final-year Electronics & Communication Engineering student at University Institute of Engineering and Technology, specializing in Data Analytics and Machine Learning.</p>
+                    <p>My focus is on using statistical analysis and machine learning to extract meaningful insights from data. I work with Python, SQL, and Power BI to create data-driven solutions that tackle real-world challenges.</p>
+                    <p>Through internships at IIT Guwahati and IIIT Allahabad, I've gained hands-on experience in deep learning and predictive modeling. I'm passionate about leveraging data analytics to support better decision-making and create impactful solutions.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Education</h3>
+                    <div class="timeline-item">
+                        <div class="date">2022 - 2026</div>
+                        <div class="org">University Institute of Engineering and Technology</div>
+                        <h4>B.E. - Electronics & Communication Engineering</h4>
+                        <p>CGPA: 6.68 / 10</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">2020</div>
+                        <div class="org">Barchatra Ramkanai Institution</div>
+                        <h4>12th Standard</h4>
+                        <p>Percentage: 92.40 / 100</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">2018</div>
+                        <div class="org">Radhanagar High School</div>
+                        <h4>10th Standard</h4>
+                        <p>Percentage: 92.20 / 100</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="skills" class="page">
+            <div class="container">
+                <div class="card">
+                    <h3>Technical Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">SQL</div>
+                        <div class="skill-item">Power BI</div>
+                        <div class="skill-item">EDA</div>
+                        <div class="skill-item">Machine Learning</div>
+                        <div class="skill-item">Deep Learning</div>
+                        <div class="skill-item">Predictive Modeling</div>
+                        <div class="skill-item">APIs</div>
+                        <div class="skill-item">Analytical Thinking</div>
+                        <div class="skill-item">Statistics</div>
+                        <div class="skill-item">Research Analysis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="experience" class="page">
+            <div class="container">
+                <div class="card">
+                    <h3>Internships</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="date">June 30, 2025 - July 28, 2025</div>
+                        <div class="org">IIT Guwahati</div>
+                        <h4>Real-Time Fog Dehazing System using Computer Vision</h4>
+                        <p><strong>Key Skills:</strong> Python, Deep Learning</p>
+                        <p>Built a prototype fog removal system using Python, applying the Dark Channel Prior (DCP) algorithm for enhancing visibility in fog-affected video frames. Developed the system within Jupyter Notebook, simulating video input and processing frame-by-frame for dehazing.</p>
+                        <p>The prototype demonstrates feasibility for real-time deployment on edge devices like Raspberry Pi for automotive or surveillance applications. Currently researching transfer learning-based approaches using pre-trained deep learning models to improve image clarity and reduce manual tuning.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">June 5, 2025 - July 19, 2025</div>
+                        <div class="org">IIIT Allahabad</div>
+                        <h4>Audio Classification using Deep Learning</h4>
+                        <p><strong>Key Skills:</strong> Python, EDA, Deep Learning</p>
+                        <p>Used Python to create a deep artificial neural network (ANN) for audio classification. Trained the ANN on a preprocessed dataset of audio samples, achieving an initial accuracy of 80%.</p>
+                        <p>To improve model accuracy, implemented a Convolutional Neural Network (CNN), increasing the accuracy to 92%. Enhanced the model's ability to classify audio samples as music or speech, demonstrating a significant performance boost.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Achievements</h3>
+                    <p>♟️ Chess.com Peak Rating: 1383 (Rapid) - Intermediate Level Player</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="projects" class="page">
+            <div class="container">
+                <div class="card">
+                    <h3>Featured Projects</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="date">August 2, 2025 - September 5, 2025</div>
+                        <h4>Global Cancer Analytics: Predictive Modeling & Survival Insights</h4>
+                        <p><strong>Key Skills:</strong> Python, Statistics, Machine Learning</p>
+                        <p>Performed exploratory data analysis (EDA) to uncover trends, disparities, and hidden patterns across demographics, cancer stages, and treatments. Applied predictive analytics to identify key risk factors, survival predictors, and economic burdens of cancer care.</p>
+                        <p>Evaluated relationships between genetics, lifestyle, environment, and outcomes, highlighting their impact on severity and survival. Delivered insights with real-world implications for clinical research, healthcare policy, and decision-making.</p>
+                        <a href="https://drive.google.com/file/d/1AYXS9hC6m1SpRSmkrLdR-i3c7BgsxJWZ/view" class="project-link" target="_blank">View Project</a>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">June 1, 2025 - August 7, 2025</div>
+                        <h4>Python-Driven UI for Advanced SQL Database Operations</h4>
+                        <p><strong>Key Skills:</strong> Python, SQL</p>
+                        <p>Built a UI linked to SQL databases for managing products, dealers, stock levels, and reordering logic. Modeled interrelated tables to reflect supply chain flows including inventory, orders, and shipments.</p>
+                        <p>Extended dataset with price and delivery time fields to enable bid/vendor evaluation. Integrated backend SQL logic with Python frontend, showcasing real-world applications for inventory, sales, and operations management.</p>
+                        <a href="https://drive.google.com/drive/folders/1N_wZ2EjowASejE5gv7_Z-XzCP_8dPkLy" class="project-link" target="_blank">View Project</a>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">March 12, 2025 - April 2, 2025</div>
+                        <h4>PAN Number Validation Project</h4>
+                        <p><strong>Key Skills:</strong> SQL, Python</p>
+                        <p>Cleaned and preprocessed PAN dataset by handling missing values, removing duplicates, trimming spaces, and standardizing case to uppercase. Validated PAN format (AAAAA9999A) using SQL and Python, ensuring rules on length, alphabet/digit sequence, and adjacency constraints were satisfied.</p>
+                        <p>Categorized records into Valid PAN and Invalid PAN based on format compliance and completeness. Generated summary reports with total records processed, valid PANs, invalid PANs, and missing/incomplete entries.</p>
+                        <a href="https://drive.google.com/drive/folders/1JQ7b_8mBXB3MP5V_raZ7FRZUlmnp7sGa" class="project-link" target="_blank">View Project</a>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="date">January 15, 2025 - February 22, 2025</div>
+                        <h4>Live API Data Integration & Dynamic Power BI Dashboards</h4>
+                        <p><strong>Key Skills:</strong> Python, Power BI, APIs</p>
+                        <p>Automated real-time data extraction from public APIs using Python, integrating global socio-economic metrics into Power BI. Designed dynamic dashboards with interactive charts and filters, enabling live analysis of GDP, trade, health spending, and internet penetration.</p>
+                        <p>Implemented Python-Power BI pipeline for seamless refresh and accuracy, eliminating manual data updates. Delivered actionable insights by highlighting country-wise performance, poverty trends, and development gaps.</p>
+                        <a href="https://drive.google.com/drive/folders/1jBNuYP-facYwUU7M2efBenoOGPp8_56w" class="project-link" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="contact" class="page">
+            <div class="container">
+                <div class="card">
+                    <h3>Let's Connect</h3>
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">I'm always open to discussing new opportunities, collaborations, or just having a chat about data analytics and machine learning!</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <h4>📧 Email</h4>
+                            <a href="mailto:mukherjeecode143@gmail.com">mukherjeecode143@gmail.com</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4>📱 Phone</h4>
+                            <a href="tel:+919883717101">+91-9883717101</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4>💼 LinkedIn</h4>
+                            <a href="https://www.linkedin.com/in/somnath-mukherjee-093866252/" target="_blank">Connect on LinkedIn</a>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <h4>📍 Location</h4>
+                            <p>Chandigarh, India</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Interests & Hobbies</h3>
+                    <p>♟️ Playing Chess - Strategic thinking and problem-solving</p>
+                    <p>🎌 Watching Anime - Appreciation for storytelling and creativity</p>
+                    <p>📚 Reading Comics - Visual narratives and character development</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 100 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        function showPage(pageId, clickedElement) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            if (clickedElement && clickedElement.classList.contains('nav-link')) {
+                clickedElement.classList.add('active');
+            } else {
+                const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+                if (activeLink && activeLink.classList.contains('nav-link')) {
+                    activeLink.classList.add('active');
+                }
+            }
+            
+            document.getElementById('navMenu').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            document.querySelectorAll('[data-page]').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page, this);
+                });
+            });
+        });
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                document.getElementById('navMenu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
